@@ -1,9 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
+const { securityHeaders } = require('./middleware/security');
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(securityHeaders);
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/', (req, res) => res.json({ name: 'JejakTekno API', status: 'ok' }));
