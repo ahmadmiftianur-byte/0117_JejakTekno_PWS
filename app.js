@@ -1,5 +1,3 @@
-const fs = require('fs');
-const path = require('path');
 const express = require('express');
 const { securityHeaders } = require('./middleware/security');
 
@@ -12,11 +10,20 @@ app.use(express.json({ limit: '100kb' }));
 app.get('/', (req, res) => res.json({ name: 'JejakTekno API', status: 'ok' }));
 app.get('/api/status', (req, res) => res.json({ status: 'ok' }));
 
-const routesDirectory = path.join(__dirname, 'routes');
-for (const file of fs.readdirSync(routesDirectory).filter((name) => name.endsWith('.routes.js')).sort()) {
-  const routeModule = require(path.join(routesDirectory, file));
+const routes = [
+  require('./routes/account.routes'),
+  require('./routes/auth.routes'),
+  require('./routes/category.routes'),
+  require('./routes/dashboard.routes'),
+  require('./routes/device.routes'),
+  require('./routes/docs.routes'),
+  require('./routes/serviceCenter.routes'),
+  require('./routes/serviceTicket.routes'),
+  require('./routes/warranty.routes')
+];
+for (const routeModule of routes) {
   if (!routeModule.prefix || !routeModule.router) {
-    throw new Error(`Route ${file} harus mengekspor prefix dan router.`);
+    throw new Error('Setiap route harus mengekspor prefix dan router.');
   }
   app.use(routeModule.prefix, routeModule.router);
 }
