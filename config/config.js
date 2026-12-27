@@ -5,7 +5,9 @@ const base = {
   logging: false,
   define: { underscored: true },
   pool: { max: 3, min: 0, idle: 10000, acquire: 30000 },
-  ...(process.env.DB_SSL === 'true' ? { dialectOptions: { ssl: { require: true } } } : {})
+  ...(process.env.DB_SSL === 'true' ? {
+    dialectOptions: { ssl: { require: true, ...(process.env.DB_CA_CERT ? { ca: process.env.DB_CA_CERT.replace(/\\n/g, '\n') } : {}) } }
+  } : {})
 };
 
 const config = process.env.DATABASE_URL
