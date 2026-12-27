@@ -93,3 +93,5 @@ Gunakan role admin hanya untuk akun pengelola. Perintah yang sama dapat mengemba
 ## Status pengerjaan
 
 API dan dokumentasi lokal disiapkan di repo ini. Deployment Vercel dan koneksi database Supabase masih perlu dikerjakan dan diverifikasi sebelum alamat layanan publik dicantumkan.
+
+Langkah persiapannya tersedia di [panduan deploy](docs/DEPLOY.md).
