@@ -12,7 +12,7 @@ Pemilik perangkat elektronik sering menyimpan informasi pembelian, masa garansi,
 
 ## Aktor
 - Pengguna: mengelola perangkat, garansi, dan tiket servis miliknya; membaca dan mencari kategori serta tempat servis.
-- Admin: mengelola kategori dan tempat servis, serta mengakses data operasional sesuai hak aksesnya.
+- Admin: mengelola kategori dan tempat servis, serta mengelola perangkat, garansi, dan tiket yang dimiliki akun admin sendiri.
 
 ## Kebutuhan fungsional
 | ID | Kebutuhan | Kriteria penerimaan |
@@ -25,6 +25,7 @@ Pemilik perangkat elektronik sering menyimpan informasi pembelian, masa garansi,
 | F06 | CRUDS garansi | Pengguna dapat mengelola dan mencari garansi perangkat miliknya; tanggal akhir tidak boleh sebelum tanggal mulai. |
 | F07 | CRUDS tiket servis | Pengguna dapat mengelola dan mencari tiket perangkat miliknya; catatan berisi keluhan, tempat servis, tanggal, status, dan biaya estimasi/final jika tersedia. |
 | F08 | Ringkasan garansi | API menampilkan status garansi aktif/kedaluwarsa berdasarkan tanggal berakhir. |
+| F09 | Dashboard | Akun yang login dapat melihat jumlah perangkat, status garansi, dan status tiket miliknya. |
 
 ## Kebutuhan nonfungsional
 - Node.js, Express, PostgreSQL, Sequelize; respons JSON dan status HTTP yang sesuai.

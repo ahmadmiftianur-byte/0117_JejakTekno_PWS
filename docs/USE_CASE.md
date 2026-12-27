@@ -13,7 +13,9 @@ flowchart LR
     M --> B
     M --> H[CRUDS kategori]
     M --> I[CRUDS tempat servis]
-    M --> J[Kelola data operasional]
+    M --> J[Kelola perangkat, garansi, dan tiket sendiri]
+    U --> K[Lihat ringkasan akun]
+    M --> K
 ```
 
 Contoh alur: pengguna masuk, menambah laptop, mencatat garansi, memilih tempat servis, lalu membuat tiket servis dan memperbarui statusnya.

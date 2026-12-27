@@ -62,7 +62,8 @@ erDiagram
         int user_id FK
         string token_hash UK
         datetime expires_at
+        datetime revoked_at
     }
 ```
 
-Setiap tabel mempunyai created_at dan updated_at. Penghapusan master/perangkat yang masih dirujuk ditolak untuk menjaga riwayat. Diagram refresh token akan diselaraskan dengan migrasi tahap autentikasi lanjutan.
+Setiap tabel mempunyai created_at dan updated_at. Penghapusan master/perangkat yang masih dirujuk ditolak untuk menjaga riwayat. Kolom revoked_at mencatat waktu pencabutan refresh token dan dapat bernilai kosong.
