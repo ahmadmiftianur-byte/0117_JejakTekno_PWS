@@ -42,6 +42,17 @@ Persyaratan: Node.js 20 atau lebih baru dan PostgreSQL.
 
 Server lokal menggunakan port `4000` secara default. `GET /api/status` menampilkan status API.
 
+## Menjalankan pengujian API
+
+Pengujian integrasi menggunakan database PostgreSQL lokal khusus bernama `jejaktekno_test`.
+Pastikan `.env` mengarah ke database tersebut dan `DATABASE_URL` dikosongkan sebelum menjalankan:
+
+```powershell
+npm test
+```
+
+Skrip membuat akun dan data uji selama pemeriksaan. Data utama yang dibuat akan dihapus, tetapi akun uji dapat tertinggal. Jangan arahkan konfigurasi ke database proyek atau database produksi.
+
 ## Dokumentasi API
 
 - Swagger UI: `http://localhost:4000/api-docs`
