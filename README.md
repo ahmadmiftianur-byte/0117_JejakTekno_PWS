@@ -53,6 +53,8 @@ npm test
 
 Skrip membuat akun dan data uji selama pemeriksaan. Data utama yang dibuat akan dihapus, tetapi akun uji dapat tertinggal. Jangan arahkan konfigurasi ke database proyek atau database produksi.
 
+Untuk pengujian manual di Postman, lihat [panduan pengujian API](docs/PENGUJIAN.md).
+
 ## Dokumentasi API
 
 - Swagger UI: `http://localhost:4000/api-docs`
