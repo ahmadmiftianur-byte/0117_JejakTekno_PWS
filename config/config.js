@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const base = {
   dialect: 'postgres',
+  dialectModule: require('pg'),
   logging: false,
   define: { underscored: true },
   pool: { max: 3, min: 0, idle: 10000, acquire: 30000 },
