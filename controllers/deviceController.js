@@ -1,6 +1,6 @@
 const { Op } = require('sequelize');
 const { Category, Device } = require('../models');
-const { positiveId, isDateOnly, searchText } = require('../utils/validation');
+const { positiveId, isDateOnly, searchText, isForeignKeyConflict } = require('../utils/validation');
 
 const ownWhere = (userId) => ({ user_id: userId });
 
@@ -92,7 +92,7 @@ async function remove(req, res, next) {
     await data.destroy();
     return res.status(204).end();
   } catch (error) {
-    if (error.name === 'SequelizeForeignKeyConstraintError') return res.status(409).json({ message: 'Perangkat yang memiliki garansi atau riwayat servis tidak dapat dihapus.' });
+    if (isForeignKeyConflict(error)) return res.status(409).json({ message: 'Perangkat yang memiliki garansi atau riwayat servis tidak dapat dihapus.' });
     return next(error);
   }
 }

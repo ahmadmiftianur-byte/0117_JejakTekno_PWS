@@ -17,4 +17,9 @@ function searchText(value) {
   return typeof value === 'string' && value.trim().length <= 100 ? value.trim() : null;
 }
 
-module.exports = { positiveId, isDateOnly, searchText };
+function isForeignKeyConflict(error) {
+  const code = error?.parent?.code || error?.original?.code;
+  return error?.name === 'SequelizeForeignKeyConstraintError' || code === '23503' || code === '23001';
+}
+
+module.exports = { positiveId, isDateOnly, searchText, isForeignKeyConflict };

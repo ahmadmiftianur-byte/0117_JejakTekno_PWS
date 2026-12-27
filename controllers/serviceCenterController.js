@@ -1,6 +1,6 @@
 const { Op } = require('sequelize');
 const { ServiceCenter } = require('../models');
-const { positiveId, searchText } = require('../utils/validation');
+const { positiveId, searchText, isForeignKeyConflict } = require('../utils/validation');
 
 async function list(req, res, next) {
   try {
@@ -73,7 +73,7 @@ async function remove(req, res, next) {
     await data.destroy();
     return res.status(204).end();
   } catch (error) {
-    if (error.name === 'SequelizeForeignKeyConstraintError') return res.status(409).json({ message: 'Pusat servis masih dipakai oleh tiket servis.' });
+    if (isForeignKeyConflict(error)) return res.status(409).json({ message: 'Pusat servis masih dipakai oleh tiket servis.' });
     return next(error);
   }
 }
