@@ -3,7 +3,9 @@ require('dotenv').config();
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 
-if (process.env.NODE_ENV !== 'test' || process.env.DB_NAME !== 'jejaktekno_test' || process.env.DATABASE_URL) {
+const testHost = (process.env.DB_HOST || 'localhost').toLowerCase();
+if (process.env.NODE_ENV !== 'test' || process.env.DB_NAME !== 'jejaktekno_test' || process.env.DATABASE_URL ||
+    !['localhost', '127.0.0.1', '::1'].includes(testHost)) {
   throw new Error('Use NODE_ENV=test and DB_NAME=jejaktekno_test with a dedicated local database.');
 }
 const { sequelize, User } = require('../models');

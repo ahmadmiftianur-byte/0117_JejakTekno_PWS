@@ -45,7 +45,7 @@ Server lokal menggunakan port `4000` secara default. `GET /api/status` menampilk
 ## Menjalankan pengujian API
 
 Pengujian integrasi menggunakan database PostgreSQL lokal khusus bernama `jejaktekno_test`.
-Pastikan `.env` mengarah ke database tersebut dan `DATABASE_URL` dikosongkan sebelum menjalankan:
+Pastikan `.env` mengarah ke database tersebut pada `localhost`, `127.0.0.1`, atau `::1` dan `DATABASE_URL` dikosongkan sebelum menjalankan:
 
 ```powershell
 npm test
