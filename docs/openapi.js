@@ -85,6 +85,18 @@ function addCrudPaths(paths, { path, name, tag, schema, createSchema, updateSche
 }
 
 const paths = {
+  '/': {
+    get: operation('Informasi API', {
+      type: 'object',
+      properties: { name: { type: 'string', example: 'JejakTekno API' }, status: { type: 'string', example: 'ok' } }
+    }, { tag: 'Status' })
+  },
+  '/api/status': {
+    get: operation('Periksa status API', {
+      type: 'object',
+      properties: { status: { type: 'string', example: 'ok' } }
+    }, { tag: 'Status', description: 'Memeriksa respons aplikasi, tanpa memeriksa koneksi database.' })
+  },
   '/api/auth/register': {
     post: {
       ...operation('Daftar akun baru', responseData('User'), { status: 201, tag: 'Auth' }),
@@ -147,6 +159,7 @@ module.exports = {
   },
   servers: [{ url: '/', description: 'Server API saat ini' }],
   tags: [
+    { name: 'Status', description: 'Informasi dan status aplikasi.' },
     { name: 'Auth', description: 'Registrasi, login, refresh, dan logout.' },
     { name: 'Account', description: 'Informasi akun login.' },
     { name: 'Dashboard', description: 'Ringkasan data milik akun login.' },
