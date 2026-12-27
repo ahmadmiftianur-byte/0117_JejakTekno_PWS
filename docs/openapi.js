@@ -9,6 +9,9 @@ const errors = {
   429: { description: 'Batas request terlampaui.' },
   500: { description: 'Kesalahan server.' }
 };
+for (const response of Object.values(errors)) {
+  response.content = { 'application/json': { schema: ref('ErrorResponse') } };
+}
 
 function jsonResponse(description, schema) {
   return { description, content: { 'application/json': { schema } } };
@@ -170,6 +173,13 @@ module.exports = {
     securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } },
     schemas: {
       MessageResponse: { type: 'object', properties: { message: { type: 'string' } } },
+      ErrorResponse: {
+        type: 'object',
+        properties: {
+          message: { type: 'string', example: 'Data tidak valid.' },
+          details: { type: 'array', items: { type: 'string' }, description: 'Rincian validasi, jika tersedia.' }
+        }
+      },
       User: {
         type: 'object', properties: {
           id: { type: 'integer' }, name: { type: 'string' }, email: { type: 'string', format: 'email' }, role: { type: 'string', enum: ['user', 'admin'] }
