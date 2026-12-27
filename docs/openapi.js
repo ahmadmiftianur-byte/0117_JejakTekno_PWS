@@ -145,7 +145,7 @@ module.exports = {
     version: '1.0.0',
     description: 'REST API untuk mencatat perangkat, kategori, garansi, pusat servis, dan riwayat servis.'
   },
-  servers: [{ url: 'http://localhost:4000', description: 'Server lokal' }],
+  servers: [{ url: '/', description: 'Server API saat ini' }],
   tags: [
     { name: 'Auth', description: 'Registrasi, login, refresh, dan logout.' },
     { name: 'Account', description: 'Informasi akun login.' },
