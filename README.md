@@ -6,6 +6,15 @@ REST API untuk mencatat perangkat elektronik, kategori, garansi, pusat servis, d
 **NIM:** 20250140117  
 **Teknologi:** Node.js, Express, PostgreSQL, Sequelize, JWT, dan Swagger UI
 
+## Link proyek
+
+- [Repository GitHub](https://github.com/ahmadmiftianur-byte/0117_JejakTekno_PWS)
+- [Status API online](https://0117-jejak-tekno-pws.vercel.app/api/status)
+- [Swagger UI online](https://0117-jejak-tekno-pws.vercel.app/api-docs/)
+- [ERD JejakTekno](https://docs.google.com/document/d/1g06KNH6PuyFqfYhqAh3B6JseIIySR_jY_dJIfvBYnhk/edit)
+- [Use Case JejakTekno](https://docs.google.com/document/d/1qUCQsdbfcZ4mxCYKhgVoPnV5yWNUR-zaiIg97bLJZ2g/edit)
+- [SRS dalam repository](docs/SRS.md)
+
 ## Fitur
 
 - Registrasi, login, refresh token, dan logout.
@@ -57,6 +66,8 @@ Untuk pengujian manual di Postman, lihat [panduan pengujian API](docs/PENGUJIAN.
 
 ## Dokumentasi API
 
+- Swagger online: https://0117-jejak-tekno-pws.vercel.app/api-docs/
+- OpenAPI JSON online: https://0117-jejak-tekno-pws.vercel.app/api-docs/openapi.json
 - Swagger UI: `http://localhost:4000/api-docs`
 - OpenAPI JSON: `http://localhost:4000/api-docs/openapi.json`
 
@@ -94,6 +105,6 @@ Gunakan role admin hanya untuk akun pengelola. Perintah yang sama dapat mengemba
 
 ## Status pengerjaan
 
-API dan dokumentasi lokal disiapkan di repo ini. Deployment Vercel dan koneksi database Supabase masih perlu dikerjakan dan diverifikasi sebelum alamat layanan publik dicantumkan.
+API sudah di-deploy ke Vercel dan menggunakan database PostgreSQL Supabase. Endpoint status, pembacaan kategori, Swagger, autentikasi, serta alur CRUD telah diuji; sebelum demonstrasi, uji ulang endpoint penting menggunakan akun dan data yang sesuai.
 
 Langkah persiapannya tersedia di [panduan deploy](docs/DEPLOY.md).
